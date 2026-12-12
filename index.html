@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Apology For You 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at top, #34204f 0%, #171025 55%, #0b0914 100%);
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: white;
+    opacity: .5;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .15; transform: scale(.7); }
+    50% { opacity: .9; transform: scale(1.5); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: min(950px, 94%);
+    margin: auto;
+    padding: 45px 0 60px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 24px;
+}
+
+h1 {
+    color: #ffc5e1;
+    font-size: clamp(30px, 5vw, 48px);
+    text-shadow: 0 0 25px #ff70b8;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #d7c6e9;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.portrait-box {
+    width: 100%;
+    max-width: 760px;
+    margin: 20px auto 35px;
+    padding: 12px;
+    border: 1px solid rgba(255,178,221,.22);
+    border-radius: 24px;
+    background: rgba(255,255,255,.035);
+    box-shadow: 0 0 35px rgba(201,105,255,.12);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+#status {
+    min-height: 28px;
+    margin-top: 10px;
+    color: #ffc6e3;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.card {
+    max-width: 760px;
+    margin: 24px auto;
+    padding: 30px;
+    border-radius: 22px;
+    text-align: left;
+    background: linear-gradient(145deg,
+        rgba(255,255,255,.09),
+        rgba(255,255,255,.035));
+    border: 1px solid rgba(255,190,225,.2);
+    box-shadow: 0 10px 35px rgba(0,0,0,.2);
+    backdrop-filter: blur(10px);
+    animation: appear 1s ease;
+}
+
+.card h2 {
+    color: #ffb8dc;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.card p {
+    color: #eee3f5;
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 12px 0;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.question {
+    text-align: center;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 24px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(255,115,184,.35);
+}
+
+.yes {
+    color: #36132c;
+    background: linear-gradient(135deg,#ffb8db,#ff79b7);
+}
+
+.time {
+    color: white;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+#answer {
+    text-align: center;
+    color: #ffc5e1;
+    margin-top: 20px;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+footer {
+    color: #a99ab9;
+    font-size: 13px;
+    margin-top: 35px;
+}
+
+@media(max-width:600px) {
+    .container { padding-top: 28px; }
+    .card { padding: 23px 19px; }
+    .card p { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<main class="container">
+
+<header>
+    <h1>Hey, Bestie! 🌷</h1>
+    <p class="subtitle">
+        I made something special for you.
+        Take a little time and read this when you're ready.
+    </p>
+</header>
+
+<section class="portrait-box">
+    <canvas id="particleCanvas" width="760" height="540"></canvas>
+    <div id="status">A little something made with care... 💗</div>
+</section>
+
+<section class="card">
+    <h2>First, I'm Sorry 🥺</h2>
+
+    <p>
+        I want to genuinely apologise for the way I behaved.
+        I know that some of my words and actions may have hurt you,
+        and I'm truly sorry for that.
+    </p>
+
+    <p>
+        Sometimes I got irritated when I felt like someone else
+        was getting more priority. Instead of understanding the
+        situation and communicating my feelings properly, I let
+        my emotions take control.
+    </p>
+
+    <p>
+        I also said hurtful things about leaving our friendship.
+        That was unfair to you. I should never have made you feel
+        like our friendship was something I could threaten whenever
+        I was upset.
+    </p>
+
+    <p>
+        I should have spoken honestly about how I felt instead of
+        reacting that way. I take responsibility for my actions.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Something I Want You To Know 💜</h2>
+
+    <p>
+        Our friendship means a lot to me. All our conversations,
+        silly moments, laughs and memories are genuinely special.
+    </p>
+
+    <p>
+        I understand that you have your own life, your own space
+        and other people in your life too. I don't want to control
+        your priorities or make you feel guilty for spending time
+        with anyone else.
+    </p>
+
+    <p>
+        I just want to become a better friend — someone who
+        understands, respects and communicates instead of getting
+        upset unnecessarily.
+    </p>
+
+    <p>
+        I miss the happiness and comfort of our friendship.
+        I don't want one mistake or a difficult moment to erase
+        everything good we've shared.
+    </p>
+</section>
+
+<section class="card question">
+    <h2>One Honest Question 💌</h2>
+
+    <p>
+        Do you think you could forgive me for my mistake someday?
+    </p>
+
+    <div class="buttons">
+        <button class="yes" onclick="showAnswer('yes')">
+            YES, I FORGIVE YOU 💗
+        </button>
+
+        <button class="time" onclick="showAnswer('time')">
+            I NEED MORE TIME 🌷
+        </button>
+    </div>
+
+    <div id="answer"></div>
+</section>
+
+<section class="card">
+    <h2>One Last Thing 🌸</h2>
+
+    <p>I don't expect everything to become normal immediately.</p>
+
+    <p>
+        I will respect your feelings, your decisions and the time
+        you need. I don't want you to feel pressured to forgive me.
+    </p>
+
+    <p>
+        Thank you for being such an important part of my life.
+        No matter what, I genuinely wish you happiness.
+    </p>
+
+    <p style="text-align:center;color:#ffc2df;margin-top:22px;">
+        With a sincere apology,<br>
+        Your bestie ❤️
+    </p>
+</section>
+
+<footer>
+    Made with care, honesty and a little hope. 🌷
+</footer>
+
+</main>
+
+<script>
+
+// =========================================
+// BACKGROUND STARS
+// =========================================
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 90; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    stars.appendChild(star);
+}
+
+// =========================================
+// FORGIVENESS BUTTONS
+// =========================================
+
+function showAnswer(choice) {
+    const answer = document.getElementById("answer");
+
+    if (choice === "yes") {
+        answer.innerHTML =
+            "Thank you for giving me another chance. 💗<br>" +
+            "I'll try my best to become a better friend.";
+    } else {
+        answer.innerHTML =
+            "I understand. 🌷<br>" +
+            "Take all the time you need. I won't pressure you.";
+    }
+}
+
+// =========================================
+// PARTICLE ENGINE
+// =========================================
+
+const canvas = document.getElementById("particleCanvas");
+const ctx = canvas.getContext("2d");
+const statusText = document.getElementById("status");
+
+const W = canvas.width;
+const H = canvas.height;
+
+// Smaller sampling distance means more facial detail.
+const STEP = 2;
+
+// Keep a reasonable count for smoother performance.
+const MAX_PARTICLES = 22000;
+
+const particles = [];
+let targets = [];
+let animationStart = 0;
+let currentStage = -1;
+let imageReady = false;
+
+const image = new Image();
+image.src = "mental.jpg";
+
+// =========================================
+// ANIMATION TIMINGS
+// =========================================
+
+const stages = [
+    {
+        start: 0,
+        duration: 8,
+        status: "A memory made of a thousand little moments 💗"
+    },
+    {
+        start: 13,
+        duration: 3,
+        status: "SORRY 💗"
+    },
+    {
+        start: 20,
+        duration: 4,
+        status: "I really am sorry for everything..."
+    },
+    {
+        start: 36,
+        duration: 3,
+        status: "Can you forgive me? 💌"
+    }
+];
+
+// =========================================
+// IMAGE TARGET GENERATION
+// =========================================
+
+function createPortraitTargets() {
+
+    const offscreen = document.createElement("canvas");
+    offscreen.width = W;
+    offscreen.height = H;
+
+    const offCtx = offscreen.getContext("2d");
+
+    // Transparent background: do not turn the whole canvas
+    // into background particles.
+    offCtx.clearRect(0, 0, W, H);
+
+    const scale = Math.min(
+        (W - 50) / image.width,
+        (H - 50) / image.height
+    );
+
+    const imgW = image.width * scale;
+    const imgH = image.height * scale;
+
+    const x = (W - imgW) / 2;
+    const y = (H - imgH) / 2;
+
+    offCtx.drawImage(image, x, y, imgW, imgH);
+
+    const data = offCtx.getImageData(0, 0, W, H).data;
+    const points = [];
+
+    for (let py = 0; py < H; py += STEP) {
+        for (let px = 0; px < W; px += STEP) {
+
+            const index = (py * W + px) * 4;
+
+            const r = data[index];
+            const g = data[index + 1];
+            const b = data[index + 2];
+            const a = data[index + 3];
+
+            // Ignore transparent pixels.
+            if (a < 100) continue;
+
+            // Keep the original photograph colours.
+            points.push({
+                x: px,
+                y: py,
+                color: `rgb(${r},${g},${b})`
+            });
+        }
+    }
+
+    return points;
+}
+
+// =========================================
+// TEXT TARGET GENERATION
+// =========================================
+
+function createTextTargets(lines, fontSize) {
+
+    const offscreen = document.createElement("canvas");
+    offscreen.width = W;
+    offscreen.height = H;
+
+    const offCtx = offscreen.getContext("2d");
+
+    offCtx.clearRect(0, 0, W, H);
+
+    offCtx.fillStyle = "#ffffff";
+    offCtx.textAlign = "center";
+    offCtx.textBaseline = "middle";
+    offCtx.font = `bold ${fontSize}px Arial`;
+
+    const lineHeight = fontSize * 1.4;
+    const totalHeight = lines.length * lineHeight;
+
+    const firstY = H / 2 - totalHeight / 2 + lineHeight / 2;
+
+    lines.forEach((line, i) => {
+        offCtx.fillText(
+            line,
+            W / 2,
+            firstY + i * lineHeight,
+            W - 55
+        );
+    });
+
+    const data = offCtx.getImageData(0, 0, W, H).data;
+    const points = [];
+
+    // Dense text sampling keeps letters connected.
+    for (let py = 0; py < H; py += 1) {
+        for (let px = 0; px < W; px += 1) {
+
+            const index = (py * W + px) * 4;
+
+            if (data[index + 3] > 100) {
+                points.push({
+                    x: px,
+                    y: py,
+                    color: "#ffc3e3"
+                });
+            }
+        }
+    }
+
+    return points;
+}
+
+// =========================================
+// EVEN TARGET DISTRIBUTION
+// =========================================
+
+function distributeTargets(points) {
+
+    const result = [];
+
+    for (let i = 0; i < particles.length; i++) {
+
+        const index = Math.min(
+            points.length - 1,
+            Math.floor(i * points.length / particles.length)
+        );
+
+        const point = points[index];
+
+        result.push({
+            x: point.x,
+            y: point.y,
+            color: point.color || "#ffc3e3"
+        });
+    }
+
+    return result;
+}
+
+// =========================================
+// CREATE PARTICLES
+// =========================================
+
+function initialiseParticles() {
+
+    const portraitPoints = createPortraitTargets();
+
+    if (!portraitPoints.length) {
+        statusText.textContent = "Couldn't read your photograph.";
+        return;
+    }
+
+    const count = Math.min(
+        portraitPoints.length,
+        MAX_PARTICLES
+    );
+
+    // Each particle gets its own unique portrait position.
+    for (let i = 0; i < count; i++) {
+
+        const pointIndex = Math.floor(
+            i * portraitPoints.length / count
+        );
+
+        const point = portraitPoints[pointIndex];
+
+        particles.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+
+            startX: Math.random() * W,
+            startY: Math.random() * H,
+
+            color: point.color,
+
+            // Slightly overlapping particles form a fuller face.
+            size: 1.25 + Math.random() * 0.35,
+
+            phase: Math.random() * Math.PI * 2
+        });
+    }
+
+    // Four particle formations.
+    targets = [
+
+        distributeTargets(portraitPoints),
+
+        distributeTargets(
+            createTextTargets(["SORRY"], 100)
+        ),
+
+        distributeTargets(
+            createTextTargets([
+                "SORRY FOR ALL",
+                "MY ACTIONS",
+                "I NEVER MEANT TO HURT YOU",
+                "YOU MEAN A LOT TO ME",
+                "PLEASE FORGIVE ME"
+            ], 28)
+        ),
+
+        distributeTargets(
+            createTextTargets([
+                "CAN YOU",
+                "FORGIVE ME?"
+            ], 75)
+        )
+
+    ];
+
+    animationStart = performance.now();
+    imageReady = true;
+
+    requestAnimationFrame(animate);
+}
+
+// =========================================
+// SMOOTH MOVEMENT
+// =========================================
+
+function easeInOut(t) {
+
+    return t < 0.5
+        ? 4 * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function getStage(elapsed) {
+
+    if (elapsed < 13) return 0;
+    if (elapsed < 20) return 1;
+    if (elapsed < 36) return 2;
+
+    return 3;
+}
+
+// =========================================
+// MAIN ANIMATION
+// =========================================
+
+function animate(now) {
+
+    if (!imageReady) return;
+
+    const elapsed = (now - animationStart) / 1000;
+
+    const stageIndex = getStage(elapsed);
+    const stage = stages[stageIndex];
+
+    const rawProgress = Math.min(
+        1,
+        Math.max(0, (elapsed - stage.start) / stage.duration)
+    );
+
+    const progress = easeInOut(rawProgress);
+
+    // Capture the current particle positions whenever
+    // a new formation begins.
+    if (stageIndex !== currentStage) {
+
+        currentStage = stageIndex;
+
+        particles.forEach(p => {
+            p.startX = p.x;
+            p.startY = p.y;
+        });
+
+        statusText.textContent = stage.status;
+    }
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Dark background for clear contrast.
+    ctx.fillStyle = "#100b1b";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.globalCompositeOperation = "source-over";
+
+    for (let i = 0; i < particles.length; i++) {
+
+        const p = particles[i];
+        const target = targets[stageIndex][i];
+
+        // Particles settle into their exact target positions.
+        const x = p.startX +
+            (target.x - p.startX) * progress;
+
+        const y = p.startY +
+            (target.y - p.startY) * progress;
+
+        // Very subtle movement after formation.
+        const drift = rawProgress >= 1
+            ? Math.sin(now * 0.0012 + p.phase) * 0.18
+            : 0;
+
+        p.x = x + drift;
+        p.y = y + drift;
+
+        // Soft glow behind the particle.
+        ctx.globalAlpha = 0.20;
+        ctx.fillStyle = "#ff8acb";
+
+        ctx.beginPath();
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size * 1.9,
+            0,
+            Math.PI * 2
+        );
+        ctx.fill();
+
+        // Clear, bright centre dot.
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = target.color || p.color;
+
+        ctx.beginPath();
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+        ctx.fill();
+    }
+
+    ctx.restore();
+
+    requestAnimationFrame(animate);
+}
+
+// =========================================
+// LOAD PHOTO
+// =========================================
+
+image.onload = () => {
+    statusText.textContent =
+        "Gathering little particles for you... 💗";
+
+    initialiseParticles();
+};
+
+image.onerror = () => {
+    statusText.textContent =
+        "Photo not found! Put mental.jpg beside index.html.";
+};
+
+</script>
+
+</body>
+</html>
